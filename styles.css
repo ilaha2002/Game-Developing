@@ -1,0 +1,295 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+
+body {
+    overflow-x: auto; /* Allow horizontal scrolling if viewport is narrower than 400px */
+}
+
+.container {
+    position: relative;
+    max-width: 100vw;
+    min-width: 400px; /* Prevent container from shrinking below 400px */
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    background: linear-gradient(270deg, #373B44, #530a16, #8E2DE2, #8A2387, #7F7FD5, #86A8E7, #FF416C);
+    background-size: 1400% 1400%;
+    animation: gradientMove 20s ease infinite;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+h1 {
+    margin: clamp(2rem, 10vw, 5rem) 0 clamp(1rem, 5vw, 2.5rem);
+    font-size: clamp(2rem, 6vw, 5rem);
+    color: rgb(3, 3, 3);
+    text-shadow:
+        -2px -2px 0 #4cf912,
+        2px -2px 0 #890e0e,
+        -2px 2px 0 #cb8484,
+        2px 2px 0 #fff203,
+        -3px 0px 0 #2049ff,
+        3px 0px 0 #0808dd,
+        0px -3px 0 #dd00ff,
+        0px 3px 0 #f200ff;
+    text-align: center;
+}
+
+hr {
+    width: 100%;
+    max-width: 600px; /* Fallback width */
+    margin: 1rem auto;
+    border: 1px solid #fff;
+}
+
+.blocks {
+    background-color: #00000082;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    margin: clamp(1rem, 3vw, 2rem);
+    padding: clamp(1rem, 3vw, 2rem);
+    width: clamp(60%, 70vw, 90%);
+    min-width: 360px; /* Ensure blocks don't shrink too much */
+    max-width: 1200px;
+    color: white;
+    border-radius: 25px;
+    flex-wrap: wrap;
+}
+
+.block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(1rem, 2vw, 2rem);
+    text-align: center;
+    width: min(40%, 500px); /* Cap width to maintain proportions */
+    padding: clamp(1rem, 3vw, 2rem);
+}
+
+.round {
+    background-color: aliceblue;
+    color: rgb(3, 3, 3);
+    width: clamp(2.5rem, 5vw, 4rem);
+    height: clamp(2.5rem, 5vw, 4rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 100%;
+    font-size: clamp(1rem, 2vw, 1.5rem);
+}
+
+.blocks img {
+    width: clamp(8rem, 15vw, 12rem);
+    height: clamp(8rem, 15vw, 12rem);
+    animation: rotation 15s ease infinite;
+    margin: clamp(1rem, 2vw, 2rem);
+}
+
+.blocks img:hover {
+    animation: rotation 2s ease infinite;
+}
+
+@keyframes rotation {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(359deg); }
+}
+
+.word span {
+    display: inline-block;
+    transition: transform 0.2s ease-in-out;
+    font-size: 1em;
+}
+
+.word span:hover {
+    transform: scale(1.5);
+}
+
+.word:hover {
+    cursor: pointer;
+}
+
+.penAndSpanner {
+    width: clamp(6rem, 10vw, 10rem);
+    position: absolute;
+    top: 3%;
+    left: 3%;
+    animation: Shake 5s ease infinite;
+}
+
+.softwarePhoto {
+    width: clamp(6rem, 10vw, 10rem);
+    position: absolute;
+    top: 1%;
+    right: 1%;
+    transform: rotate(20deg);
+    animation: Shake 5s ease infinite;
+}
+
+@keyframes Shake {
+    0% { transform: rotate(5deg); }
+    25% { transform: rotate(-6deg); }
+    50% { transform: rotate(5deg); }
+    75% { transform: rotate(-6deg); }
+    100% { transform: rotate(5deg); }
+}
+
+.joystickWrap {
+    border: none;
+    position: fixed;
+    bottom: 4%;
+    right: 4%;
+    transition: transform 0.8s ease-in-out;
+    transform-origin: center center;
+}
+
+.joystickWrap:hover {
+    transform: scale(1.2);
+    cursor: pointer;
+}
+
+.joystickPhoto {
+    width: clamp(4rem, 8vw, 6rem);
+    display: block;
+}
+
+.joystickWrap:hover .joystickPhoto {
+    animation: Shake 0.8s ease-in-out infinite;
+}
+
+/* Tablet (max-width: 768px) */
+@media screen and (max-width: 768px) {
+    h1 {
+        font-size: clamp(1.8rem, 5vw, 3rem);
+        margin: clamp(1.5rem, 8vw, 3rem) 0 clamp(0.8rem, 4vw, 1.5rem);
+    }
+
+    hr {
+        max-width: 400px;
+    }
+
+    .blocks {
+        flex-direction: column;
+        width: 90%;
+        min-width: 360px;
+        padding: 1.5rem;
+        margin: 1rem;
+    }
+
+    .block {
+        width: 100%;
+        padding: 1rem;
+        gap: 1rem;
+    }
+
+    .round {
+        width: 3rem;
+        height: 3rem;
+        font-size: 1.2rem;
+    }
+
+    .blocks img {
+        width: 10rem;
+        height: 10rem;
+        margin: 1rem;
+    }
+
+    .penAndSpanner {
+        width: 7rem;
+        top: 2%;
+        left: 2%;
+    }
+
+    .softwarePhoto {
+        width: 7rem;
+        top: 2%;
+        right: 2%;
+    }
+
+    .joystickPhoto {
+        width: 4.5rem;
+    }
+}
+
+/* Phone (max-width: 400px) */
+@media screen and (max-width: 400px) {
+    h1 {
+        font-size: min(1.8rem, 4.5vw); /* Lock at 1.8rem (value at 400px) */
+        margin: min(2rem, 5vw) 0 min(1rem, 3vw);
+    }
+
+    hr {
+        max-width: 250px;
+    }
+
+    .blocks {
+        flex-direction: column;
+        width: 95%;
+        min-width: 360px; /* Lock width */
+        padding: min(1rem, 2.5vw);
+        margin: min(0.5rem, 1.25vw);
+    }
+
+    .block {
+        width: 100%;
+        padding: min(0.8rem, 2vw);
+        gap: min(0.8rem, 2vw);
+    }
+
+    .block h3 {
+        font-size: min(1.2rem, 3vw);
+    }
+
+    .block p {
+        font-size: min(0.9rem, 2.25vw);
+    }
+
+    .round {
+        width: min(2.5rem, 6.25vw);
+        height: min(2.5rem, 6.25vw);
+        font-size: min(1rem, 2.5vw);
+    }
+
+    .blocks img {
+        width: min(8rem, 20vw);
+        height: min(8rem, 20vw);
+        margin: min(0.5rem, 1.25vw);
+    }
+
+    .penAndSpanner {
+        width: min(5rem, 12.5vw);
+        top: 1%;
+        left: 1%;
+    }
+
+    .softwarePhoto {
+        width: min(5rem, 12.5vw);
+        top: 1%;
+        right: 1%;
+    }
+
+    .joystickWrap {
+        bottom: 2%;
+        right: 2%;
+    }
+
+    .joystickPhoto {
+        width: min(3rem, 7.5vw);
+    }
+
+    /* Optimize animations for performance */
+    .container, .blocks img, .penAndSpanner, .softwarePhoto, .joystickPhoto {
+        animation: none;
+    }
+}
